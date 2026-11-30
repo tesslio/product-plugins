@@ -1,0 +1,55 @@
+agent-signals/hooks/emit-signal.sh
+  s_54c4f96540b0c4::t_1b07bf6802c3ef 1-20
+agent-signals/evals/explain-what-is-sent/scenario.json
+  s_54c4f96540b0c4::t_0567bb5f30d0ed 1-6
+agent-signals/evals/find-missing-signal/task.md
+  s_54c4f96540b0c4::t_0567bb5f30d0ed 1-14
+agent-signals/hooks/session-start.sh
+  s_54c4f96540b0c4::t_1b07bf6802c3ef 1-4
+agent-signals/skills/check-agent-signals/SKILL.md
+  s_54c4f96540b0c4::t_d7bfe1a32290b8 27
+  s_54c4f96540b0c4::t_1b07bf6802c3ef 1-2,4-9,14,16,20,22,24
+  s_54c4f96540b0c4::t_23b9f6b7491893 3,10-13,15,17-19,21,23,25-26,28-30
+agent-signals/evals/explain-what-is-sent/task.md
+  s_54c4f96540b0c4::t_0567bb5f30d0ed 1-11
+agent-signals/README.md
+  s_54c4f96540b0c4::t_1b07bf6802c3ef 2,4,47-48,52,55,60
+  s_54c4f96540b0c4::t_d7bfe1a32290b8 42
+  s_54c4f96540b0c4::t_4f9657f62587b3 1,3,5-41,43-46,49-51,53-54,56-59,61
+agent-signals/evals/find-missing-signal/scenario.json
+  s_54c4f96540b0c4::t_0567bb5f30d0ed 1-6
+agent-signals/evals/find-missing-signal/inputs/my-machine.md
+  s_54c4f96540b0c4::t_0567bb5f30d0ed 1-5,15-51
+  s_54c4f96540b0c4::t_d7bfe1a32290b8 6-14
+README.md
+  s_54c4f96540b0c4::t_726a47c35aaf03 11
+agent-signals/evals/explain-what-is-sent/criteria.json
+  s_54c4f96540b0c4::t_0567bb5f30d0ed 1-31
+agent-signals/evals/explain-what-is-sent/inputs/questions.md
+  s_54c4f96540b0c4::t_0567bb5f30d0ed 1-7
+agent-signals/.tessl-plugin/plugin.json
+  s_54c4f96540b0c4::t_1b07bf6802c3ef 1-62
+agent-signals/hooks/reconcile.sh
+  s_54c4f96540b0c4::t_1b07bf6802c3ef 1-3
+agent-signals/tessl.json
+  s_54c4f96540b0c4::t_1b07bf6802c3ef 1-5
+agent-signals/evals/find-missing-signal/criteria.json
+  s_54c4f96540b0c4::t_d7bfe1a32290b8 18
+  s_54c4f96540b0c4::t_0567bb5f30d0ed 1-17,19-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "caa19b441b42df60d5cb169e0eeb2337a243193a",
+  "prompts": {},
+  "sessions": {
+    "s_54c4f96540b0c4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "645c9641-ad8d-4eed-bda1-329d69cc01bb",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Doogal <doogal@tessl.io>"
+    }
+  }
+}
