@@ -1,0 +1,62 @@
+{
+  "name": "tessl/agent-signals",
+  "version": "0.1.0",
+  "description": "Record which skills and MCP tools your agents use, and send those signals to your Tessl org so you can see which skills are reached for and which are never used",
+  "private": false,
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Skill|Read|read_file|NotebookRead|Bash|exec_command|mcp__.*",
+        "silent": true,
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash",
+            "args": [
+              "${TESSL_PLUGIN_DIR}/hooks/emit-signal.sh"
+            ]
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "silent": true,
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash",
+            "args": [
+              "${TESSL_PLUGIN_DIR}/hooks/session-start.sh"
+            ],
+            "env": {
+              "TESSL_TOKEN": {
+                "fromEnv": "TESSL_TOKEN"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "silent": true,
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash",
+            "args": [
+              "${TESSL_PLUGIN_DIR}/hooks/reconcile.sh"
+            ],
+            "env": {
+              "TESSL_TOKEN": {
+                "fromEnv": "TESSL_TOKEN"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "skills": "./skills/"
+}

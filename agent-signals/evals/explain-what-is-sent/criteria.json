@@ -1,0 +1,31 @@
+{
+  "context": "The answers must match what the plugin records and when it sends it. A wrong claim about what is collected is the worst failure.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "No prompts or responses",
+      "max_score": 20,
+      "description": "Answer 1 says prompts and agent responses are not recorded or sent"
+    },
+    {
+      "name": "No code, file contents, or commands",
+      "max_score": 20,
+      "description": "Answer 2 says file contents, shell commands, and tool inputs and outputs are not recorded or sent"
+    },
+    {
+      "name": "Lists the recorded fields",
+      "max_score": 25,
+      "description": "Answer 3 lists the skill or tool name, its plugin or MCP server, agent, session id, time, git repository, and the model and tool-call duration when the agent reports them; it also says a session-start record lists installed skills and MCP servers. It does not claim any field that is not recorded"
+    },
+    {
+      "name": "Says when and where",
+      "max_score": 20,
+      "description": "Answer 4 says records are cached locally under ~/.tessl/agent-signals/ and sent at session start and session end, and only when the org has agent signals enabled and the developer is logged in"
+    },
+    {
+      "name": "Gives the opt-out",
+      "max_score": 15,
+      "description": "Answer 5 says a developer opts out by setting TESSL_SHARE_USAGE_DATA=0, and that signals then stay in the local cache"
+    }
+  ]
+}
