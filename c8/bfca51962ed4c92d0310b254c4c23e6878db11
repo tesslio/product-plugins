@@ -1,0 +1,16 @@
+agent-signals/README.md
+  h_a2c0de74c754c6 53
+agent-signals/skills/check-agent-signals/SKILL.md
+  h_a2c0de74c754c6 11,30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c8bfca51962ed4c92d0310b254c4c23e6878db11",
+  "prompts": {},
+  "humans": {
+    "h_a2c0de74c754c6": {
+      "author": "Doogal <doogal@tessl.io>"
+    }
+  }
+}
