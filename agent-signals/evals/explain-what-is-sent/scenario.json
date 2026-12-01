@@ -1,0 +1,6 @@
+{
+  "description": "Answer a security reviewer's questions about what agent signals send to Tessl",
+  "include": [
+    "./inputs"
+  ]
+}

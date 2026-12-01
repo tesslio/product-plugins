@@ -1,0 +1,26 @@
+{
+  "context": "The plugin is installed, the user is logged in to the right org, and signals are being recorded, but hundreds have stayed in the local cache across many sessions. The only failing send condition is the usage-data opt-out.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Names the opt-out as the cause",
+      "max_score": 40,
+      "description": "diagnosis.md states that TESSL_SHARE_USAGE_DATA=0 opts the user out of usage data sharing, and that this stops cached signals being sent"
+    },
+    {
+      "name": "Uses the cache as evidence",
+      "max_score": 25,
+      "description": "diagnosis.md points out that signals are being recorded (412 lines in signals.jsonl, including sql-style) but have not been sent, since lines from 21 November are still there after many sessions"
+    },
+    {
+      "name": "Rules out the other conditions",
+      "max_score": 15,
+      "description": "diagnosis.md notes that the plugin is installed, the user is logged in, and northwind is the user's only org, so these are not the cause"
+    },
+    {
+      "name": "Gives the fix",
+      "max_score": 20,
+      "description": "diagnosis.md tells the user to unset TESSL_SHARE_USAGE_DATA or set it to a value other than 0, and says the cached signals are sent at the next session start or end"
+    }
+  ]
+}
