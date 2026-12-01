@@ -50,7 +50,7 @@ When a condition is false, signals stay in the local cache and nothing is sent.
 - `SessionStart` (`hooks/session-start.sh`): records the session-start signal, then sends cached signals.
 - `Stop` (`hooks/reconcile.sh`): sends cached signals.
 
-The hooks fail open. A hook failure never stops or slows the agent's tool call, and the hooks print nothing to the agent.
+The hooks fail open. A hook failure never blocks the tool call or the session, and the hooks print nothing to the agent. The hooks run in the foreground, so each hook adds the time the Tessl CLI takes to record or send signals.
 
 ## Compatibility
 
