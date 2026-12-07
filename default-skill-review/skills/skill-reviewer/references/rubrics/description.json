@@ -7,11 +7,12 @@
   },
   "reference_examples": {
     "judging_guidelines": [
-      "Score only what is explicitly stated; do not infer capabilities or intentions.",
+      "Score only what is stated; do not infer capabilities or intentions the description does not state. Occasions that follow directly from a specific stated purpose (see SELF-EVIDENT WHEN) are stated, not inferred.",
       "Penalize vague fluff, buzzwords, and over-claims.",
       "Do not reward verbosity; concise and clear beats long and padded.",
+      "Do not ask a specific, single-purpose description to add a 'Use when' clause that only restates its purpose (e.g. 'Convert .docx files to Markdown. Use when converting .docx files to Markdown.'). That restatement adds no information and earns no extra credit.",
       "Evaluate trigger terms as: 'would a user naturally say this when they need this skill?'",
-      "A missing 'Use when...' clause or equivalent explicit trigger guidance should cap completeness at 3.",
+      "SELF-EVIDENT WHEN: 'when' is satisfied EITHER by an explicit 'Use when...' clause or equivalent trigger guidance, OR by a purpose statement specific enough that the occasions for using the skill are self-evident: it names a concrete artifact, tool, file type or task that a user's request would itself name, and an agent reading it would not be unsure whether a given request is in scope. A broad or generic purpose ('Helps with documents', 'Improves code quality', 'Manages project settings') does not qualify: without explicit trigger guidance, cap completeness at 3. When both routes apply, score by whichever is higher; an explicit 'Use when' clause never lowers a score.",
       "Descriptions must use third person voice ('Processes files', 'Analyzes data'). Penalize first person ('I can help') or second person ('You can use this') by reducing specificity score by 1.",
       "BOUNDARY GUIDANCE: Use odd scores (1, 3, 5) when the description clearly matches one anchor. Use even scores (2, 4) when it falls between two anchors. A score of 2 means noticeably below the midpoint; 4 means noticeably above it.",
       "ANTI-DRIFT: After assigning each score, re-read the anchors for the score above and below. If the description fits a neighboring anchor better, adjust the score to whichever anchor is the best fit. This prevents anchoring bias in either direction."
@@ -21,12 +22,15 @@
       "Analyze Excel spreadsheets, create pivot tables, generate charts. Use when analyzing Excel files, spreadsheets, tabular data, or .xlsx files.",
       "Generate descriptive commit messages by analyzing git diffs. Use when the user asks for help writing commit messages or reviewing staged changes.",
       "Presentation creation, editing, and analysis. When Claude needs to work with presentations (.pptx files) for: (1) Creating new presentations, (2) Modifying or editing content, (3) Working with layouts, (4) Adding comments or speaker notes, or any other presentation tasks.",
-      "Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel. Use it when brand colors or style guidelines, visual formatting, or company design standards apply."
+      "Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel. Use it when brand colors or style guidelines, visual formatting, or company design standards apply.",
+      "Convert Word (.docx) documents to Markdown, preserving headings, tables, and links.",
+      "Generate Conventional Commits messages from staged git changes."
     ],
     "bad_overall_examples": [
       "Helps with documents",
       "Processes data",
-      "Does stuff with files"
+      "Does stuff with files",
+      "Improves code quality"
     ]
   },
   "dimensions": [
@@ -100,7 +104,7 @@
       "id": "completeness",
       "name": "Completeness",
       "weight": 0.35,
-      "question": "Does it explicitly answer both 'what does this do' AND 'when should Claude use it'?",
+      "question": "Does it make clear both 'what does this do' AND 'when should Claude use it', either with explicit trigger guidance or with a purpose specific enough that the occasions are self-evident?",
       "scores": [
         {
           "score": 1,
@@ -114,17 +118,17 @@
         },
         {
           "score": 3,
-          "anchor": "Has a clear 'what' but 'when' is missing or only weakly implied",
-          "example": "Extract text and tables from PDF files, fill forms, merge documents"
+          "anchor": "Has a clear 'what' but 'when' is missing or only weakly implied, and the purpose is too broad for the occasions to be self-evident",
+          "example": "Reviews code and suggests improvements to quality and structure"
         },
         {
           "score": 4,
-          "anchor": "Has both 'what' and 'when'; 'when' could be more explicit or specific",
+          "anchor": "Has both 'what' and 'when', but 'when' could be more explicit or specific; OR the purpose is specific and its occasions are clear from it, with some doubt about edge cases",
           "example": "Extract text from PDFs and fill forms. Use when working with PDF files."
         },
         {
           "score": 5,
-          "anchor": "Clearly and explicitly answers both what AND when with concrete trigger phrases",
+          "anchor": "Clearly answers both what AND when: either explicitly with concrete trigger phrases, OR with a purpose so specific that a 'Use when' clause would only restate it",
           "example": "Extract text and tables from PDF files, fill forms, merge documents. Use when working with PDF files or when the user mentions PDFs, forms, or document extraction."
         }
       ]
