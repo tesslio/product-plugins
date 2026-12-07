@@ -1,0 +1,19 @@
+default-skill-review/skills/skill-reviewer/references/rubrics/description.json
+  s_df473553bf69a0::t_77ee4e4a785872 10,15,121,126,131
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1a86dfeb25c57da5aa7750dd6908421d7fa4ac12",
+  "prompts": {},
+  "sessions": {
+    "s_df473553bf69a0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "34751a94-90ef-47b6-ad7f-8f11cbdb2cc7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "aheineike <amy@tessl.io>"
+    }
+  }
+}
