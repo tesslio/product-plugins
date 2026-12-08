@@ -19,7 +19,7 @@ It ships two rubrics (their weights live in `config.json`):
 | `description` | How well the skill's description drives activation |
 | `content` | Quality of the SKILL.md body |
 
-A skill whose frontmatter sets `disable-model-invocation: true` runs only when a user invokes it by name, so the description rubric does not ask it for trigger terms or a "Use when" clause: it gets full marks for trigger terms, and its completeness is judged on what the skill does.
+A skill whose frontmatter sets `disable-model-invocation: true` runs only when a user invokes it by name, so the description rubric does not ask it for trigger terms or a "Use when" clause: its 'when' counts as fully answered, so it gets full marks for trigger terms and its completeness depends on how clearly it says what the skill does.
 
 Use it two ways:
 
